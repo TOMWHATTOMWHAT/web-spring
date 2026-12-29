@@ -72,3 +72,11 @@ ul.form {
 	list-style-type: none;
 	padding-left: 0;
 }
+
+span.trans {
+	cursor: pointer;
+}
+
+span.trans:hover, span.trans:focus {
+	text-decoration: underline;
+}

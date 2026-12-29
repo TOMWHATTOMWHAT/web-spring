@@ -249,11 +249,37 @@ function Switcher() {
 
 }
 
+function Translations() {
+
+	this.bindTranslations = function() {
+		document.querySelectorAll("span.trans").forEach(function(span) {
+			span.setAttribute("role", "link");
+			span.setAttribute("tabindex", "0");
+			var lookup = function(event) {
+				var term = span.textContent.trim();
+				if (term.length === 0) {
+					return;
+				}
+				event.preventDefault();
+				window.location.href = "/?term=" + encodeURIComponent(term);
+			};
+			span.addEventListener("click", lookup);
+			span.addEventListener("keydown", function(event) {
+				if (event.key === "Enter" || event.key === " ") {
+					lookup(event);
+				}
+			});
+		});
+	};
+
+}
+
 $(document).ready(function() {
 
 	var searcher = new Searcher(),
 		settings = new Settings(),
-		switcher = new Switcher();
+		switcher = new Switcher(),
+		translations = new Translations();
 
 	searcher.bindChars();
 	searcher.bindDelete();
@@ -263,5 +289,7 @@ $(document).ready(function() {
 	settings.bindSettings();
 
 	switcher.bindSwitches();
+
+	translations.bindTranslations();
 
 });
